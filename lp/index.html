@@ -469,7 +469,7 @@ document.title = P.barp.replace(/<[^>]+>/g, "") + "・首爾江南 首訪優惠"
 // LINE 버튼: 광고 주소의 fbclid·utm을 LIFF로 그대로 넘긴다(LIFF 페이지가 fbp/fbclid를 묶어 전환 API로 보냄)
 const lq = new URLSearchParams({ lp: "landing_" + T });
 ["fbclid", "utm_source", "utm_campaign", "utm_content"].forEach(k => Q.get(k) && lq.set(k, Q.get(k)));
-// t = LINE 대화창에 미리 채울 문장(담은 시술). LIFF 페이지가 읽어 oaMessage로 넘긴다(루미아 TW LIFF에 3줄 추가 필요)
+// t = LINE 대화창에 미리 채울 문장(담은 시술). LIFF 페이지가 읽어 oaMessage로 넘긴다(루미아 TW LIFF 반영 11/30)
 const link = text => { const p = new URLSearchParams(lq); p.set("t", text); return `${LIFF}?${p}`; };
 const msg = lines => lines.length
   ? "您好！我想諮詢首訪優惠價：\n" + lines.map(l => "・" + l).join("\n") + "\n請問哪幾天可以預約？"
