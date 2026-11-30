@@ -6,7 +6,7 @@
 <title>首爾江南 首訪優惠</title>
 <meta name="description" content="首爾江南・新論峴站步行3分鐘。麗珠蘭水光、ONDA拉提、Ulthera音波拉提首訪優惠，加LINE中文諮詢。">
 <!-- 2026-11-24 Claude: 영미권 XERF 시술형 랜딩(성과 좋음)을 그대로 바꿔 만든 대만 번체판. 사용자: "세르프 광고 잘되니까 이걸 바꾸라고". -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1c0308;--bg2:#2a0710;--ac:#ff9aa8;--deep:#a51f3a;--ink:#1c1a19;--body:#4a4543;--sub:#8a8380;--line:#eee6e3;--cream:#fbf5f3;--wa:#25d366;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -234,6 +234,48 @@ footer{padding:20px 22px 28px;font-size:11px;color:var(--sub);line-height:1.6;bo
 .oth p{font-size:12.5px;color:rgba(255,255,255,.65);margin-top:4px}
 .oth a{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:#fff;background:var(--line-g);border-radius:20px;padding:7px 14px}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* 2026-11-30 t=all(전체시술 가격표형 광고) 표지 시안 A·B·C — ?t=all&h=a|b|c */
+.hx{padding-bottom:0}
+.hx .ss{position:relative;aspect-ratio:390/480;overflow:hidden;background:var(--bg2)}
+.hx .ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:hxf 16s infinite}
+.hx .ss img:nth-child(2){animation-delay:4s}.hx .ss img:nth-child(3){animation-delay:8s}.hx .ss img:nth-child(4){animation-delay:12s}
+@keyframes hxf{0%{opacity:0;transform:scale(1.03)}4%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1.09)}100%{opacity:0}}
+.hx .ss::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,.62));z-index:1}
+.hx .cap{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hx .cap .en{font-size:11px;font-weight:700;letter-spacing:.32em;opacity:.9}
+.hx .cap h1{font-size:31px;line-height:1.15;margin-top:4px}
+.hx .cap p{font-size:13.5px;font-weight:600;margin-top:6px}
+.hx .cap p i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin:0 7px 2px 0;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.cds{background:#140205;color:#fff;text-align:center;padding:14px 10px 16px}
+.cds p{font-size:13.5px;font-weight:700;opacity:.92}.cds p em{font-style:normal;color:var(--ac)}
+.cds .n{display:flex;justify-content:center;gap:12px;margin-top:4px}
+.cds .n span{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline}
+.cds .n small{font-size:14px;font-weight:700;margin-left:3px;opacity:.8}
+/* B: 가격표 소재 그대로(갈색·금색) */
+body.th-gold{--bg:#211915;--bg2:#2c221d;--ac:#e3c68d;--deep:#5e4630}
+.th-gold .cds{background:#15100d}
+.th-gold .pm .nm b em{color:#2a1d10}.th-gold .pm li.on .add{color:#2a1d10}
+.hb{padding:58px 22px 26px;text-align:center;background:radial-gradient(120% 70% at 50% 0,#3a2e27,var(--bg) 70%);position:relative}
+.hb::before{content:"";position:absolute;inset:14px;border:1px solid rgba(227,198,141,.45);pointer-events:none}
+.hb .wm{font-family:var(--serif);font-size:12px;letter-spacing:.42em;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:10px}
+.hb .wm::before,.hb .wm::after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.hb h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,10vw,42px);font-weight:900;letter-spacing:.04em;margin-top:12px;color:#f6ead2;line-height:1.15}
+.hb .bar0{width:44px;height:2px;background:var(--ac);margin:14px auto 0}
+.hb .sub{font-size:15px;font-weight:700;margin-top:16px;opacity:.95}
+.hb .sub b{font-family:var(--serif);font-size:30px;color:var(--ac);font-weight:500;margin:0 2px;vertical-align:-3px}
+.hb .tg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
+.hb .tg span{font-size:12.5px;font-weight:700;border:1px solid rgba(227,198,141,.45);color:#f1e2c4;border-radius:20px;padding:5px 11px}
+/* C: 사진 + 최저가 한 줄 */
+.hc .ss{aspect-ratio:390/560}
+.hc .ss::after{height:72%;background:linear-gradient(transparent,rgba(28,3,8,.55) 35%,var(--bg) 92%)}
+.hc .cap{bottom:20px}
+.hc .lbl{display:inline-block;background:var(--deep);font-size:13.5px;font-weight:800;padding:5px 10px;text-shadow:none}
+.hc h1{font-size:clamp(44px,13vw,54px)!important;line-height:1.05!important;margin-top:10px!important;letter-spacing:-.04em}
+.hc h1 em{color:var(--ac);font-style:normal}
+.hc .pl{display:flex;align-items:baseline;gap:6px;margin-top:10px;font-size:17px;font-weight:800;flex-wrap:wrap}
+.hc .pl b{font-size:64px;font-weight:900;color:var(--ac);letter-spacing:-.04em;line-height:1}
+.hc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hc .tg span{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 11px;text-shadow:none}
 .ba .one{border-radius:14px;overflow:hidden}
 </style>
 </head>
@@ -480,7 +522,16 @@ if (T === "all") {
   ["wh2", "what", "hh2", "ch2", "bh2"].forEach(k => { const e = document.querySelector(`[data-f="${k}"]`); e && (e.closest("section").style.display = "none"); });
   const hero = document.querySelector(".hero"), pr = document.querySelector("#price");
   hero.after(pr);
-  document.querySelector(".more0").innerHTML = "看價目表・選擇想做的療程 ↓";
+  // 표지 시안(2026-11-30): a=부산 데이뷰식(원내 사진+위치+카운트다운) b=가격표 소재 그대로 c=사진+최저가 한 줄
+  const HV = ["a", "b", "c"].includes(Q.get("h")) ? Q.get("h") : "a";
+  const ss = `<div class="ss">${["g_lobby", "g_room", "g_consult", "g_powder"].map(f => `<img src="${IMG}${f}.jpg" alt="">`).join("")}</div>`;
+  const cds = `<div class="cds"><p>首訪優惠價 <em>${DM}月${DDAY}日截止</em>・倒數中</p><div class="n" data-cd><span><b>–</b><small>天</small></span><span><b>–</b><small>時</small></span><span><b>–</b><small>分</small></span><span><b>–</b><small>秒</small></span></div></div>`;
+  const tags = "<span>音波拉提 49萬</span><span>ONDA 23.4萬</span><span>麗珠蘭 9.9萬</span>";
+  hero.className = "hero hx" + (HV === "c" ? " hc" : "");
+  if (HV === "a") hero.innerHTML = ss + `<div class="cap"><p class="en">SEOUL GANGNAM CLINIC</p><h1>首爾江南 皮膚科<br>首訪優惠價目表</h1><p><i></i>新論峴站7號出口 步行3分鐘・院內實景</p></div>` + cds;
+  if (HV === "b") { document.body.classList.add("th-gold"); hero.innerHTML = `<div class="hb"><p class="wm">SEOUL GANGNAM</p><h1>初訪優惠價目表</h1><div class="bar0"></div><p class="sub">9項療程 <b>₩9,900</b>起・可複選</p><div class="tg">${tags}</div></div>` + cds; }
+  if (HV === "c") hero.innerHTML = ss + `<div class="cap"><span class="lbl">首爾江南・首次到訪</span><h1>首爾旅行<br><em>順便變美</em></h1><div class="pl">首訪優惠價 <b>9,900</b>韓元起</div><div class="tg">${tags}</div></div>` + cds;
+  // c는 사진 위 글자가 길어 사진 칸 안에 카운트다운을 넣지 않고 아래에 붙인다(cds는 이미 hero 끝)
 }
 
 // LINE 버튼: 광고 주소의 fbclid·utm을 LIFF로 그대로 넘긴다(LIFF 페이지가 fbp/fbclid를 묶어 전환 API로 보냄)
