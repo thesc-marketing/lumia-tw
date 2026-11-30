@@ -381,7 +381,7 @@ body.th-gold{--bg:#211915;--bg2:#2c221d;--ac:#e3c68d;--deep:#5e4630}
   <p class="notes">・首訪優惠每人限購一次<br>・所有價格不含10%附加稅，以韓元結帳<br>・ONDA 優惠價需一次購買60KJ（₩234,000），換算每10KJ ₩39,000<br>・水飛梭需搭配其他療程，不可單獨預約<br>・實際療程內容於到院諮詢時確認，效果因人而異<br>・施打後可能出現暫時性泛紅、腫脹或刺痛</p>
 </section>
 
-<footer>首爾江南 皮膚科・醫療機構資訊於LINE諮詢時提供<br>上方模特兒與前後對比圖皆為AI生成，並非真實患者。院內照片為實景。</footer>
+<footer>首爾江南 醫美診所・醫療機構資訊於LINE諮詢時提供<br>上方模特兒與前後對比圖皆為AI生成，並非真實患者。院內照片為實景。</footer>
 
 <div class="bar">
   <div class="sum" data-sum></div>
@@ -464,10 +464,10 @@ const MENU = [
   ["rejuran", "麗珠蘭水光", "Rejuran・全臉", "₩99,000", "2cc", 99000, "麗珠蘭水光 2cc ₩99,000"],
   ["onda", "ONDA 拉提", "微波減脂・需一次購買60KJ（₩234,000）", "₩39,000", "/10KJ", 234000, "ONDA 拉提 60KJ ₩234,000"],
   ["ulthera", "Ulthera 音波拉提", "Ulthera Prime・全臉", "₩490,000", "300發", 490000, "Ulthera 音波拉提 300發 ₩490,000"],
-  ["pico", "皮秒雷射", "首次體驗1次", "₩9,900", "", 9900, "皮秒雷射 首次體驗 ₩9,900"],
-  ["aqua", "水飛梭 Aqua Peel", "首次體驗1次・需搭配其他療程", "₩9,900", "", 9900, "水飛梭 Aqua Peel ₩9,900"],
+  ["pico", "皮秒雷射", "首訪限定1次", "₩9,900", "", 9900, "皮秒雷射 首訪限定 ₩9,900"],
+  ["aqua", "水飛梭 Aqua Peel", "首訪限定1次・需搭配其他療程", "₩9,900", "", 9900, "水飛梭 Aqua Peel ₩9,900"],
   ["botox", "除皺肉毒", "表情紋", "₩19,000", "", 19000, "除皺肉毒 ₩19,000"],
-  ["lala", "LaLa Peel 第四代煥膚", "pH5.5 溫和換膚", "₩49,000", "", 49000, "LaLa Peel 第四代煥膚 ₩49,000"],
+  ["lala", "LaLa Peel 第四代煥膚", "pH5.5 溫和煥膚", "₩49,000", "", 49000, "LaLa Peel 第四代煥膚 ₩49,000"],
   ["potenza", "黃金微針 Potenza", "毛孔・全臉", "₩49,000", "", 49000, "黃金微針 Potenza ₩49,000"],
   ["olidia", "Olidia 膠原增生針", "1cc", "₩49,000", "", 49000, "Olidia 膠原增生針 1cc ₩49,000"]
 ];
@@ -502,10 +502,14 @@ if (T === "all") {
   hero.after(pr);
   // 표지(2026-11-30 사용자 선택): 테마는 가격표 소재와 같은 갈색·금색, 표지는 원내 사진 슬라이드+위치+카운트다운
   document.body.classList.add("th-gold");
-  const ss = `<div class="ss">${["g_lobby", "g_room", "g_consult", "g_powder"].map(f => `<img src="${IMG}${f}.jpg" alt="">`).join("")}<div class="cap"><p class="en">SEOUL GANGNAM CLINIC</p><h1>首爾江南 皮膚科<br>首訪優惠價目表</h1><p><i></i>新論峴站7號出口 步行3分鐘・院內實景</p></div></div>`;
+  const ss = `<div class="ss">${["g_lobby", "g_room", "g_consult", "g_powder"].map(f => `<img src="${IMG}${f}.jpg" alt="">`).join("")}<div class="cap"><p class="en">SEOUL GANGNAM CLINIC</p><h1>首爾江南 醫美診所<br>首訪優惠價目表</h1><p><i></i>新論峴站7號出口 步行3分鐘・中文LINE諮詢</p></div></div>`;
   const cds = `<div class="cds"><p>首訪優惠價 <em>${DM}月${DDAY}日截止</em>・倒數中</p><div class="n" data-cd><span><b>–</b><small>天</small></span><span><b>–</b><small>時</small></span><span><b>–</b><small>分</small></span><span><b>–</b><small>秒</small></span></div></div>`;
   hero.className = "hero hx";
   hero.innerHTML = ss + cds;
+  // 이 페이지엔 모델·전후 사진이 없으니 AI 고지 줄을 빼고, 위 FAQ(여러 항목 같이)와 겹치는 공통 FAQ도 뺀다
+  const ft = document.querySelector("footer"); ft.innerHTML = ft.innerHTML.split("<br>")[0];
+  [...document.querySelectorAll("details summary")].find(e => e.textContent === "可以同時做其他療程嗎？")?.parentElement.remove();
+  document.title = "首爾江南 首訪優惠價目表";
 }
 
 // LINE 버튼: 광고 주소의 fbclid·utm을 LIFF로 그대로 넘긴다(LIFF 페이지가 fbp/fbclid를 묶어 전환 API로 보냄)
