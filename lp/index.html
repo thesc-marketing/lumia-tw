@@ -192,11 +192,13 @@ footer{padding:20px 22px 28px;font-size:11px;color:var(--sub);line-height:1.6;bo
 
 /* 따라다니는 버튼 */
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:30;background:#fff;border-top:1px solid var(--line);padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
-.bar p{font-size:13px;font-weight:600;text-align:center;color:var(--body);margin-bottom:6px}
-.bar p.ctaline{margin:0 0 6px;font-size:12.5px;color:var(--ink)}
-.bar p b{color:var(--deep);font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
-.bar div{display:flex;gap:8px}
-.bar .btn{height:48px}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(40,10,15,.12)}
+.bar .sum{flex:1;min-width:0;line-height:1.25}
+.bar .sum small{display:block;font-size:11.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .sum b{display:inline-block;font-size:19px;font-weight:900;color:var(--deep);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bar .btn{flex:0 0 54%;height:54px;flex-direction:column;gap:0;line-height:1.2;box-shadow:0 6px 16px rgba(6,199,85,.3)}
+.bar .btn small{font-size:11px;font-weight:600;opacity:.92}
+.bar.pop .sum b{animation:pop .35s}
 .toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:rgba(20,20,20,.9);color:#fff;font-size:13px;padding:9px 14px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .toast.on{opacity:1}
 /* 대만판 추가: 라인 버튼·가격표·글꼴 */
@@ -206,13 +208,32 @@ footer{padding:20px 22px 28px;font-size:11px;color:var(--sub);line-height:1.6;bo
 .pricebox .cond{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;background:rgba(255,154,168,.16);color:#ffd9de;border:1px solid rgba(255,154,168,.4);border-radius:20px;padding:4px 10px;opacity:1}
 .chips0{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chips0 span{font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:5px 10px}
-.menu{margin-top:14px;border:1px solid rgba(255,255,255,.18);border-radius:16px;overflow:hidden}
-.menu a{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;font-size:14px;color:rgba(255,255,255,.8)}
-.menu a+a{border-top:1px solid rgba(255,255,255,.14)}
-.menu a b{color:#fff;font-size:15px}
-.menu a small{display:block;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:1px}
-.menu a.on{display:none}
-.menuh{font-size:13px;font-weight:800;margin-top:26px;color:var(--ac);letter-spacing:.04em}
+/* 2026-11-30 섞은 시안: 부산식 담기 가격표 + 하단 합계 바 */
+.more0{display:block;margin-top:12px;text-align:center;font-size:13px;font-weight:700;color:#ffd9de;border:1px dashed rgba(255,154,168,.5);border-radius:12px;padding:10px}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+.stp div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;font-weight:700;line-height:1.3}
+.stp b{display:block;font-family:var(--serif);font-size:20px;color:var(--ac);line-height:1;margin-bottom:4px}
+.pm{list-style:none;margin-top:14px;border:1px solid rgba(255,255,255,.18);border-radius:16px;overflow:hidden}
+.pm li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm pr" "nm add";column-gap:10px;row-gap:7px;align-items:center;padding:14px;border-bottom:1px solid rgba(255,255,255,.12);cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.pm li:last-child{border-bottom:0}
+.pm li.on{background:rgba(255,154,168,.14)}
+.pm .nm{grid-area:nm;min-width:0}
+.pm .nm b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.pm .nm b em{font-style:normal;font-size:10.5px;font-weight:800;color:#3a0612;background:var(--ac);border-radius:3px;padding:1px 5px;margin-left:5px;vertical-align:2px}
+.pm .nm b em.lo{background:#ffd34d}
+.pm .nm small{display:block;font-size:11.5px;color:rgba(255,255,255,.55);margin-top:2px}
+.pm .pr{grid-area:pr;text-align:right;white-space:nowrap}
+.pm .pr b{font-size:23px;font-weight:900;color:var(--ac);letter-spacing:-.03em;line-height:1}
+.pm .pr small{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.6);margin-left:3px}
+.pm .add{grid-area:add;justify-self:end;font-size:12.5px;font-weight:800;border:1.5px solid var(--ac);color:var(--ac);border-radius:20px;padding:4px 12px;white-space:nowrap}
+.pm .add .o{display:none}
+.pm li.on .add{background:var(--ac);color:#3a0612}
+.pm li.on .add .a{display:none}.pm li.on .add .o{display:inline}
+.oth{margin-top:16px;padding:16px;border-radius:14px;border:1px dashed rgba(255,154,168,.5);background:rgba(255,255,255,.04)}
+.oth b{display:block;font-size:15px;font-weight:800}
+.oth p{font-size:12.5px;color:rgba(255,255,255,.65);margin-top:4px}
+.oth a{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:#fff;background:var(--line-g);border-radius:20px;padding:7px 14px}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 .ba .one{border-radius:14px;overflow:hidden}
 </style>
 </head>
@@ -238,6 +259,7 @@ footer{padding:20px 22px 28px;font-size:11px;color:var(--sub);line-height:1.6;bo
     <p class="ctaline">加 <b>中文LINE</b> → 傳旅遊日期就能預約</p>
     <div class="cta2"><a href="#" class="btn ln" data-ln><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.6 7.2 8.4 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-5.9c1.5-1.6 2.2-3.2 2.2-4.9C22 6.6 17.5 3 12 3z"/></svg>LINE 中文諮詢</a></div>
     <div class="chips0"><span>每人限購一次</span><span>中文LINE諮詢</span><span>以韓元結帳</span></div>
+    <a class="more0" href="#price">還想做其他療程？一起加入詢問 ↓</a>
   </div>
 </section>
 
@@ -277,25 +299,23 @@ footer{padding:20px 22px 28px;font-size:11px;color:var(--sub);line-height:1.6;bo
 </section>
 
 <section class="sec dark" id="price">
-  <div class="eyebrow">首訪優惠價</div>
-  <h2 data-f="eh2"></h2>
-  <div class="ev" data-f="ev"></div>
+  <div class="eyebrow">PRICE MENU・首訪優惠價</div>
+  <h2>想做的療程<br><em>加入後用LINE諮詢</em></h2>
+  <div class="stp"><div><b>1</b>點選想做的<br>療程</div><div><b>2</b>按下方「用已選<br>療程開始諮詢」</div><div><b>3</b>在LINE傳<br>旅遊日期</div></div>
+  <ul class="pm" data-pm></ul>
+  <p class="fine">每人限購一次・不含10%附加稅・以韓元結帳<br>ONDA 優惠價需一次購買60KJ（₩234,000），合計以60KJ計算</p>
+  <div class="oth"><b>想做的療程不在上面？</b><p>直接用LINE問，中文回覆。</p><a href="#" data-other>LINE 詢問其他療程</a></div>
   <p class="dead">優惠只到 <em data-dlz>12月31日</em></p>
   <p class="cdl">優惠倒數</p>
   <div class="cd" data-cd><span><b>–</b><small>天</small></span><span><b>–</b><small>時</small></span><span><b>–</b><small>分</small></span><span><b>–</b><small>秒</small></span></div>
-  <p class="ctaline">加 <b>中文LINE</b> → 傳旅遊日期就能預約</p>
-  <div class="cta2"><a href="#" class="btn ln" data-ln>LINE 中文諮詢</a></div>
-  <p class="menuh">其他首訪優惠</p>
-  <div class="menu" data-f="menu"></div>
-  <p class="fine" style="text-align:center">每人限購一次・不含10%附加稅・以韓元結帳</p>
 </section>
 
 <section class="sec cream">
   <div class="eyebrow">預約方式</div>
   <h2>三個步驟，<br><em>LINE上就搞定。</em></h2>
   <div class="flow">
-    <div><b>1</b><span>LINE傳旅遊日期</span></div>
-    <div><b>2</b><span>幫你排好時段</span></div>
+    <div><b>1</b><span>加入療程<br>按LINE諮詢</span></div>
+    <div><b>2</b><span>傳旅遊日期<br>幫你排時段</span></div>
     <div><b>3</b><span>到院諮詢・施打</span></div>
   </div>
   <p class="s">小提醒：出發前1～2週先預約，熱門時段很快就滿。</p>
@@ -344,8 +364,8 @@ footer{padding:20px 22px 28px;font-size:11px;color:var(--sub);line-height:1.6;bo
 <footer>首爾江南 皮膚科・醫療機構資訊於LINE諮詢時提供<br>上方模特兒與前後對比圖皆為AI生成，並非真實患者。院內照片為實景。</footer>
 
 <div class="bar">
-  <p><span data-f="barp"></span>・剩 <b data-cd-text>—</b></p>
-  <div><a href="#" class="btn ln" data-ln><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.6 7.2 8.4 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-5.9c1.5-1.6 2.2-3.2 2.2-4.9C22 6.6 17.5 3 12 3z"/></svg>LINE 中文諮詢・領首訪價</a></div>
+  <div class="sum" data-sum></div>
+  <a href="#" class="btn ln" data-ln data-bt>用已選療程開始諮詢<small>LINE 中文諮詢</small></a>
 </div>
 </div>
 <script>
@@ -409,7 +429,19 @@ const D = {
     faq: [["會痛嗎？", "會有些酸痛感，大多可以忍受。詳細於LINE說明。"], ["需要休息恢復嗎？", "不開刀、沒有傷口，做完就能正常行程。"]]
   }
 };
-const MORE = [["", "皮秒雷射", "首次體驗1次", "₩9,900"], ["", "水飛梭 Aqua Peel", "首次體驗1次・需搭配其他療程", "₩9,900"], ["", "除皺肉毒", "表情紋", "₩19,000"], ["onda", "ONDA 拉提", "每10KJ・需購買60KJ（₩234,000）", "₩39,000"], ["", "LaLa Peel 第四代煥膚", "pH5.5 溫和換膚", "₩49,000"], ["", "黃金微針 Potenza", "毛孔・全臉", "₩49,000"], ["", "Olidia 膠原增生針", "1cc", "₩49,000"], ["rejuran", "麗珠蘭水光", "2cc", "₩99,000"], ["ulthera", "Ulthera音波拉提 Ulthera", "300發・全臉", "₩490,000"]];
+// 담기 가격표(2026-11-30 섞은 시안). [키, 이름, 부제, 보이는 가격, 단위, 합계에 더할 금액, LINE 메시지 줄]
+// ONDA는 60KJ 묶음이 조건이라 합계·메시지는 ₩234,000으로 계산한다.
+const MENU = [
+  ["rejuran", "麗珠蘭水光", "Rejuran・全臉", "₩99,000", "2cc", 99000, "麗珠蘭水光 2cc ₩99,000"],
+  ["onda", "ONDA 拉提", "微波減脂・需一次購買60KJ（₩234,000）", "₩39,000", "/10KJ", 234000, "ONDA 拉提 60KJ ₩234,000"],
+  ["ulthera", "Ulthera 音波拉提", "Ulthera Prime・全臉", "₩490,000", "300發", 490000, "Ulthera 音波拉提 300發 ₩490,000"],
+  ["pico", "皮秒雷射", "首次體驗1次", "₩9,900", "", 9900, "皮秒雷射 首次體驗 ₩9,900"],
+  ["aqua", "水飛梭 Aqua Peel", "首次體驗1次・需搭配其他療程", "₩9,900", "", 9900, "水飛梭 Aqua Peel ₩9,900"],
+  ["botox", "除皺肉毒", "表情紋", "₩19,000", "", 19000, "除皺肉毒 ₩19,000"],
+  ["lala", "LaLa Peel 第四代煥膚", "pH5.5 溫和換膚", "₩49,000", "", 49000, "LaLa Peel 第四代煥膚 ₩49,000"],
+  ["potenza", "黃金微針 Potenza", "毛孔・全臉", "₩49,000", "", 49000, "黃金微針 Potenza ₩49,000"],
+  ["olidia", "Olidia 膠原增生針", "1cc", "₩49,000", "", 49000, "Olidia 膠原增生針 1cc ₩49,000"]
+];
 const Q = new URLSearchParams(location.search);
 const T = D[Q.get("t")] ? Q.get("t") : "rejuran", P = D[T];
 const $ = k => document.querySelectorAll(`[data-f="${k}"]`);
@@ -424,7 +456,11 @@ set("cmp", `<tr><th>${P.cmp[0][0]}</th><th>${P.cmp[0][1]}</th></tr>` + P.cmp.sli
 document.querySelector('[data-f="bab"]').src = IMG + `ba_${P.ba}_b.jpg`;
 document.querySelector('[data-f="baa"]').src = IMG + `ba_${P.ba}_a.jpg`;
 set("ev", P.ev.map(([a, b, hit]) => `<div class="r${hit ? " hit" : ""}"><span>${a}</span><b>${b}</b></div>`).join(""));
-set("menu", MORE.map(([k, n, s, p]) => `<a${k ? ` href="?t=${k}"` : ""}${k === T ? ' class="on"' : ""}><span>${n}${s ? `<small>${s}</small>` : ""}</span><b>${p}</b></a>`).join(""));
+// 광고에서 들어온 시술(T)을 맨 위에 두고 미리 담아 둔다
+const ORDER = [MENU.find(m => m[0] === T), ...MENU.filter(m => m[0] !== T)];
+document.querySelector("[data-pm]").innerHTML = ORDER.map(([k, n, s, p, u]) =>
+  `<li data-k="${k}"${k === T ? ' class="on"' : ""}><div class="nm"><b>${n}${k === T ? "<em>人氣</em>" : k === "pico" ? '<em class="lo">最低價</em>' : ""}</b><small>${s}</small></div>` +
+  `<div class="pr"><b>${p}</b>${u ? `<small>${u}</small>` : ""}</div><span class="add"><span class="a">＋加入</span><span class="o">✓已加入</span></span></li>`).join("");
 set("faq", P.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(""));
 document.querySelectorAll("[data-dl]").forEach(e => e.textContent = `${DM}/${DDAY}`);
 document.querySelectorAll("[data-dlz]").forEach(e => e.textContent = `${DM}月${DDAY}日`);
@@ -433,7 +469,26 @@ document.title = P.barp.replace(/<[^>]+>/g, "") + "・首爾江南 首訪優惠"
 // LINE 버튼: 광고 주소의 fbclid·utm을 LIFF로 그대로 넘긴다(LIFF 페이지가 fbp/fbclid를 묶어 전환 API로 보냄)
 const lq = new URLSearchParams({ lp: "landing_" + T });
 ["fbclid", "utm_source", "utm_campaign", "utm_content"].forEach(k => Q.get(k) && lq.set(k, Q.get(k)));
-document.querySelectorAll("[data-ln]").forEach(a => { a.href = `${LIFF}?${lq}`; });
+// t = LINE 대화창에 미리 채울 문장(담은 시술). LIFF 페이지가 읽어 oaMessage로 넘긴다(루미아 TW LIFF에 3줄 추가 필요)
+const link = text => { const p = new URLSearchParams(lq); p.set("t", text); return `${LIFF}?${p}`; };
+const msg = lines => lines.length
+  ? "您好！我想諮詢首訪優惠價：\n" + lines.map(l => "・" + l).join("\n") + "\n請問哪幾天可以預約？"
+  : "您好！我想諮詢首訪優惠價。";
+const bar = document.querySelector(".bar");
+const upd = bump => {
+  const on = [...document.querySelectorAll(".pm li.on")].map(li => MENU.find(m => m[0] === li.dataset.k));
+  const sum = on.reduce((a, m) => a + m[5], 0);
+  document.querySelector("[data-sum]").innerHTML = on.length
+    ? `<small>已選 ${on.length} 項・未稅合計</small><b>₩${sum.toLocaleString("en-US")}</b>`
+    : "<small>先選想做的療程</small><b>可選多項一起問</b>";
+  const h = link(msg(on.map(m => m[6])));
+  document.querySelector("[data-bt]").innerHTML = on.length ? "用已選療程開始諮詢<small>LINE 中文諮詢</small>" : "LINE 中文諮詢<small>直接開始諮詢</small>";
+  document.querySelectorAll("[data-ln]").forEach(a => { a.href = h; });
+  document.querySelectorAll("[data-other]").forEach(a => { a.href = link("您好！我想詢問其他療程的價格，我想做的是："); });
+  if (bump) { bar.classList.remove("pop"); void bar.offsetWidth; bar.classList.add("pop"); }
+};
+document.querySelectorAll(".pm li").forEach(li => li.addEventListener("click", () => { li.classList.toggle("on"); upd(true); }));
+upd(false);
 
 const cdBoxes = document.querySelectorAll("[data-cd]"), cdTexts = document.querySelectorAll("[data-cd-text]");
 const p2 = n => String(n).padStart(2, "0");
