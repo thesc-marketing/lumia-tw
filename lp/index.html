@@ -427,6 +427,15 @@ const D = {
     eh2: "Ulthera 300發<br><span style=\"color:var(--ac)\">₩490,000</span>", ev: [["部位", "全臉・下顎線"], ["首訪價・300發", "₩490,000", 1]],
     barp: "Ulthera 音波拉提 300發 ₩490,000",
     faq: [["會痛嗎？", "會有些酸痛感，大多可以忍受。詳細於LINE說明。"], ["需要休息恢復嗎？", "不開刀、沒有傷口，做完就能正常行程。"]]
+  },
+  // 2026-11-30 Claude: 전체시술 가격표형 광고용(?t=all). 시술 설명 섹션은 숨기고 가격표를 히어로 바로 아래로, 미리 담기 없음.
+  all: {
+    img: "hero_b.jpg", badge: "₩9.9K", lead: "來首爾玩，<br>想做的療程一次問清楚。",
+    h1: "首訪優惠<br><em>價目表 9項</em><small>Seoul Gangnam</small>", price: "₩9,900", unit: "起", cond: "9項療程・每人限購一次",
+    wh2: "", worry: [], answer: "", wey: "", what: "", pts: [], hh2: "", hs: "", depth: [], freq: [],
+    ch2: "", cmp: [["", ""]], bh2: "", ba: "rejuran", bap: "", eh2: "", ev: [],
+    barp: "首訪優惠價目表",
+    faq: [["不知道該選哪一個？", "把有興趣的療程加入後用LINE告訴我們皮膚困擾，會用中文幫你說明適合的療程。"], ["可以一次做好幾項嗎？", "可以。加入多項後一起詢問，到院諮詢時依膚況安排順序。"]]
   }
 };
 // 담기 가격표(2026-11-30 섞은 시안). [키, 이름, 부제, 보이는 가격, 단위, 합계에 더할 금액, LINE 메시지 줄]
@@ -457,7 +466,8 @@ document.querySelector('[data-f="bab"]').src = IMG + `ba_${P.ba}_b.jpg`;
 document.querySelector('[data-f="baa"]').src = IMG + `ba_${P.ba}_a.jpg`;
 set("ev", P.ev.map(([a, b, hit]) => `<div class="r${hit ? " hit" : ""}"><span>${a}</span><b>${b}</b></div>`).join(""));
 // 광고에서 들어온 시술(T)을 맨 위에 두고 미리 담아 둔다
-const ORDER = [MENU.find(m => m[0] === T), ...MENU.filter(m => m[0] !== T)];
+// t=all(전체시술 가격표형 광고)은 순서 그대로, 미리 담지 않는다
+const ORDER = T === "all" ? MENU : [MENU.find(m => m[0] === T), ...MENU.filter(m => m[0] !== T)];
 document.querySelector("[data-pm]").innerHTML = ORDER.map(([k, n, s, p, u]) =>
   `<li data-k="${k}"${k === T ? ' class="on"' : ""}><div class="nm"><b>${n}${k === T ? "<em>人氣</em>" : k === "pico" ? '<em class="lo">最低價</em>' : ""}</b><small>${s}</small></div>` +
   `<div class="pr"><b>${p}</b>${u ? `<small>${u}</small>` : ""}</div><span class="add"><span class="a">＋加入</span><span class="o">✓已加入</span></span></li>`).join("");
@@ -465,6 +475,13 @@ set("faq", P.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></d
 document.querySelectorAll("[data-dl]").forEach(e => e.textContent = `${DM}/${DDAY}`);
 document.querySelectorAll("[data-dlz]").forEach(e => e.textContent = `${DM}月${DDAY}日`);
 document.title = P.barp.replace(/<[^>]+>/g, "") + "・首爾江南 首訪優惠";
+if (T === "all") {
+  // 시술별 설명 섹션(고민·원리·비교·전후)을 숨기고 가격표를 히어로 바로 뒤로 올린다
+  ["wh2", "what", "hh2", "ch2", "bh2"].forEach(k => { const e = document.querySelector(`[data-f="${k}"]`); e && (e.closest("section").style.display = "none"); });
+  const hero = document.querySelector(".hero"), pr = document.querySelector("#price");
+  hero.after(pr);
+  document.querySelector(".more0").innerHTML = "看價目表・選擇想做的療程 ↓";
+}
 
 // LINE 버튼: 광고 주소의 fbclid·utm을 LIFF로 그대로 넘긴다(LIFF 페이지가 fbp/fbclid를 묶어 전환 API로 보냄)
 const lq = new URLSearchParams({ lp: "landing_" + T });
