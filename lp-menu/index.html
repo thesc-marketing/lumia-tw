@@ -301,7 +301,7 @@ footer{padding:20px 22px 28px;font-size:11px;color:var(--sub);line-height:1.6;bo
 <section class="sec dark" id="price">
   <div class="eyebrow">PRICE MENU・首訪優惠價</div>
   <h2>想做的療程<br><em>加入後用LINE諮詢</em></h2>
-  <div class="stp"><div><b>1</b>點選想做的<br>療程</div><div><b>2</b>按下方<br>LINE 諮詢</div><div><b>3</b>療程自動填入<br>再傳旅遊日期</div></div>
+  <div class="stp"><div><b>1</b>點選想做的<br>療程</div><div><b>2</b>按下方「用已選<br>療程開始諮詢」</div><div><b>3</b>在LINE傳<br>旅遊日期</div></div>
   <ul class="pm" data-pm></ul>
   <p class="fine">每人限購一次・不含10%附加稅・以韓元結帳<br>ONDA 優惠價需一次購買60KJ（₩234,000），合計以60KJ計算</p>
   <div class="oth"><b>想做的療程不在上面？</b><p>直接用LINE問，中文回覆。</p><a href="#" data-other>LINE 詢問其他療程</a></div>
@@ -365,7 +365,7 @@ footer{padding:20px 22px 28px;font-size:11px;color:var(--sub);line-height:1.6;bo
 
 <div class="bar">
   <div class="sum" data-sum></div>
-  <a href="#" class="btn ln" data-ln>LINE 諮詢<small>已選療程自動填入訊息</small></a>
+  <a href="#" class="btn ln" data-ln data-bt>用已選療程開始諮詢<small>LINE 中文諮詢</small></a>
 </div>
 </div>
 <script>
@@ -482,6 +482,7 @@ const upd = bump => {
     ? `<small>已選 ${on.length} 項・未稅合計</small><b>₩${sum.toLocaleString("en-US")}</b>`
     : "<small>先選想做的療程</small><b>可選多項一起問</b>";
   const h = link(msg(on.map(m => m[6])));
+  document.querySelector("[data-bt]").innerHTML = on.length ? "用已選療程開始諮詢<small>LINE 中文諮詢</small>" : "LINE 中文諮詢<small>直接開始諮詢</small>";
   document.querySelectorAll("[data-ln]").forEach(a => { a.href = h; });
   document.querySelectorAll("[data-other]").forEach(a => { a.href = link("您好！我想詢問其他療程的價格，我想做的是："); });
   if (bump) { bar.classList.remove("pop"); void bar.offsetWidth; bar.classList.add("pop"); }
